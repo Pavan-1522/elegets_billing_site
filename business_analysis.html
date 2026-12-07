@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Analysis & Digital Wallet - Elegets Electronics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-hover: #3a56d4;
+      --secondary: #3f37c9;
+      --bg-color: #f4f7fe;
+      --surface-color: #ffffff;
+      --text-main: #2b3674;
+      --text-muted: #707eae;
+      --border-color: #e9eaec;
+
+      --success: #05cd99;
+      --warning: #ffb547;
+      --danger: #ee5d50;
+      --info: #00b5e2;
+
+      --card-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+      --glass-bg: rgba(255, 255, 255, 0.8);
+    }
+
+    [data-theme="dark"] {
+      --primary: #7551ff;
+      --primary-hover: #603ce6;
+      --secondary: #4318ff;
+      --bg-color: #0b1437;
+      --surface-color: #111c44;
+      --text-main: #ffffff;
+      --text-muted: #a3bed4;
+      --border-color: rgba(255, 255, 255, 0.1);
+
+      --card-shadow: 0px 18px 40px rgba(0, 0, 0, 0.45);
+      --glass-bg: rgba(17, 28, 68, 0.85);
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.9rem 0;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--text-main) !important;
+      font-size: 1.4rem;
+    }
+    .nav-link {
+      color: var(--text-muted) !important;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+    }
+    .theme-toggle {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .theme-toggle:hover { transform: scale(1.06); }
+
+    .user-pill {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      padding: 0.25rem 1rem 0.25rem 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .user-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* Cards & Surfaces */
+    .panel-card {
+      background: var(--surface-color);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+      height: 100%;
+    }
+
+    .stat-card {
+      background: var(--surface-color);
+      border-radius: 20px;
+      padding: 1.35rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      transition: transform 0.25s ease;
+      height: 100%;
+    }
+    .stat-card:hover { transform: translateY(-5px); }
+    .stat-icon {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .icon-green { background: rgba(5, 205, 153, 0.14); color: var(--success); }
+    .icon-orange { background: rgba(255, 181, 71, 0.14); color: var(--warning); }
+    .icon-red { background: rgba(238, 93, 80, 0.14); color: var(--danger); }
+    .icon-blue { background: rgba(67, 97, 238, 0.14); color: var(--primary); }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 0.2rem;
+    }
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Digital Wallet Card */
+    .wallet-card {
+      background: linear-gradient(135deg, #4318ff 0%, #7551ff 55%, #00b5e2 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(67, 24, 255, 0.35);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wallet-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+    }
+    .wallet-card::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(5,205,153,0.25) 0%, transparent 70%);
+    }
+    .wallet-chip {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .wallet-balance {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin: 0.65rem 0;
+    }
+    .wallet-metric {
+      background: rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Filter Pills */
+    .granularity-pills .btn {
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      background: transparent;
+    }
+    .granularity-pills .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Forms & Tables */
+    .form-control, .form-select {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.6rem 0.9rem;
+    }
+    .form-control:focus, .form-select:focus {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.2rem rgba(117, 81, 255, 0.2);
+    }
+
+    .table {
+      color: var(--text-main);
+      margin-bottom: 0;
+    }
+    .table thead th {
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.85rem 0.75rem;
+      background: transparent;
+    }
+    .table tbody td {
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.9rem 0.75rem;
+      vertical-align: middle;
+      background: transparent;
+      color: var(--text-main);
+    }
+    .badge-soft-success { background: rgba(5, 205, 153, 0.15); color: var(--success); }
+    .badge-soft-warning { background: rgba(255, 181, 71, 0.18); color: var(--warning); }
+    .badge-soft-danger  { background: rgba(238, 93, 80, 0.16); color: var(--danger); }
+    .badge-soft-primary { background: rgba(117, 81, 255, 0.16); color: var(--primary); }
+
+    .chart-box {
+      position: relative;
+      height: 330px;
+      width: 100%;
+    }
+    .chart-box-sm {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+        <i class="fas fa-microchip text-primary"></i>Elegets
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars" style="color: var(--text-main);"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="billing.html">Billing</a></li>
+          <li class="nav-item"><a class="nav-link" href="bill_edit.html">Edit Bill</a></li>
+          <li class="nav-item"><a class="nav-link" href="add_products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="funds.html">Funds</a></li>
+          <li class="nav-item"><a class="nav-link active" href="business_analysis.html">Business Analysis</a></li>
+          <li class="nav-item"><a class="nav-link" href="remainder.html">Reminders</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+            <i class="fas fa-sun"></i>
+          </button>
+
+          <div class="dropdown">
+            <button class="user-pill dropdown-toggle border-0" type="button" data-bs-toggle="dropdown">
+              <div class="user-avatar" id="userIcon"><i class="fas fa-user"></i></div>
+              <span id="usernameDisplay">Loading...</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="background-color: var(--surface-color);">
+              <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-4 py-4">
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <h2 class="fw-bold mb-1"><i class="fas fa-chart-line me-2 text-primary"></i>Business Analysis & Digital Wallet</h2>
+        <p class="mb-0" style="color: var(--text-muted);">Live sales analytics, pending collections, company wallet & expense tracking synced with Supabase</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-primary rounded-pill px-3 fw-semibold" id="refreshBtn">
+          <i class="fas fa-sync-alt me-1"></i> Refresh
+        </button>
+        <button class="btn btn-primary rounded-pill px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#addExpenseModal">
+          <i class="fas fa-minus-circle me-1"></i> Add Expense
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Top Row: Wallet Card + 4 KPI Cards -->
+    <div class="row g-4 mb-4">
+      <!-- Company Digital Wallet -->
+      <div class="col-xl-4 col-lg-5">
+        <div class="wallet-card">
+          <div class="position-relative" style="z-index: 1;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="wallet-chip"><i class="fas fa-wallet"></i> Company Digital Wallet</span>
+              <span class="small opacity-75">ELEGETS PAY</span>
+            </div>
+            <div class="small opacity-75 mt-2">Available Wallet Balance</div>
+            <div class="wallet-balance" id="walletBalance">₹0.00</div>
+          </div>
+
+          <div class="row g-2 position-relative" style="z-index: 1;">
+            <div class="col-6">
+              <div class="wallet-metric">
+                <div class="small opacity-75"><i class="fas fa-arrow-down me-1"></i>Billing Received</div>
+                <div class="fw-bold fs-6 mt-1" id="walletInflow">₹0.00</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="wallet-metric">
+                <div class="small opacity-75"><i class="fas fa-arrow-up me-1"></i>Expenses Paid</div>
+                <div class="fw-bold fs-6 mt-1" id="walletOutflow">₹0.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="col-xl-8 col-lg-7">
+        <div class="row g-4 h-100">
+          <div class="col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon icon-green"><i class="fas fa-indian-rupee-sign"></i></div>
+              <div>
+                <div class="stat-label">Total Income (Received)</div>
+                <h3 class="stat-value" id="totalIncome">₹0</h3>
+                <div class="stat-sub" id="totalBilledSub">Total Billed: ₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon icon-orange"><i class="fas fa-hourglass-half"></i></div>
+              <div>
+                <div class="stat-label">Pending Payments</div>
+                <h3 class="stat-value" id="pendingPayments">₹0</h3>
+                <div class="stat-sub" id="pendingBillsCount">0 bills with balance due</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon icon-red"><i class="fas fa-receipt"></i></div>
+              <div>
+                <div class="stat-label">Total Expenses</div>
+                <h3 class="stat-value" id="totalExpenses">₹0</h3>
+                <div class="stat-sub" id="expensesCountSub">0 expense entries</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6">
+            <div class="stat-card">
+              <div class="stat-icon icon-blue"><i class="fas fa-file-invoice"></i></div>
+              <div>
+                <div class="stat-label">Total Bills & Net Cash</div>
+                <h3 class="stat-value" id="totalBillsCount">0</h3>
+                <div class="stat-sub" id="avgBillSub">Avg Bill: ₹0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sales Analytics Chart (Day / Month / Year) -->
+    <div class="row g-4 mb-4">
+      <div class="col-xl-8">
+        <div class="panel-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+              <h5 class="fw-bold mb-0">Sales & Expense Performance</h5>
+              <small style="color: var(--text-muted);" id="salesChartSubtitle">Month-wise breakdown of Billed Sales, Received Income & Expenses</small>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <select id="yearFilter" class="form-select form-select-sm" style="width: auto;"></select>
+              <div class="btn-group granularity-pills" role="group">
+                <button type="button" class="btn" data-granularity="day">Day</button>
+                <button type="button" class="btn active" data-granularity="month">Month</button>
+                <button type="button" class="btn" data-granularity="year">Year</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="salesTrendChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collection Ratio & Payment Methods -->
+      <div class="col-xl-4">
+        <div class="panel-card d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="fw-bold mb-1">Payment Collection & Modes</h5>
+            <small style="color: var(--text-muted);">Received vs Pending & Payment Methods</small>
+          </div>
+          <div class="chart-box-sm my-2">
+            <canvas id="collectionChart"></canvas>
+          </div>
+          <div class="d-flex justify-content-around text-center pt-2 border-top" style="border-color: var(--border-color) !important;">
+            <div>
+              <div class="small" style="color: var(--text-muted);">Collection Rate</div>
+              <div class="fw-bold fs-5 text-success" id="collectionRate">0%</div>
+            </div>
+            <div>
+              <div class="small" style="color: var(--text-muted);">Top Payment Mode</div>
+              <div class="fw-bold fs-5 text-primary" id="topPaymentMode">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Charts: Payment Methods & Expense Categories -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="panel-card">
+          <h5 class="fw-bold mb-1">Sales by Payment Method</h5>
+          <small style="color: var(--text-muted);">Distribution across UPI, Cash, Card & Bank Transfer</small>
+          <div class="chart-box-sm mt-3">
+            <canvas id="paymentMethodChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="panel-card">
+          <h5 class="fw-bold mb-1">Expenses by Category</h5>
+          <small style="color: var(--text-muted);">Where company wallet funds are spent</small>
+          <div class="chart-box-sm mt-3">
+            <canvas id="expenseCategoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expenses Ledger & Pending Payments Tables -->
+    <div class="row g-4">
+      <!-- Company Expenses Ledger -->
+      <div class="col-xl-7">
+        <div class="panel-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-0"><i class="fas fa-wallet me-2 text-danger"></i>Company Expenses (Deducted from Wallet)</h5>
+              <small style="color: var(--text-muted);">Stored in Supabase <code>transactions</code> table as debits</small>
+            </div>
+            <div class="d-flex gap-2">
+              <input type="text" id="expenseSearch" class="form-control form-control-sm" placeholder="Search expenses..." style="width: 180px;">
+              <button class="btn btn-sm btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#addExpenseModal">
+                <i class="fas fa-plus me-1"></i> New
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Mode</th>
+                  <th class="text-end">Amount</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTableBody">
+                <tr><td colspan="6" class="text-center py-4" style="color: var(--text-muted);">Loading expenses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Payments Bills -->
+      <div class="col-xl-5">
+        <div class="panel-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="fw-bold mb-0"><i class="fas fa-clock me-2 text-warning"></i>Pending Bill Payments</h5>
+              <small style="color: var(--text-muted);">Bills with outstanding balance &gt; ₹0</small>
+            </div>
+          </div>
+
+          <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Bill #</th>
+                  <th>Customer</th>
+                  <th class="text-end">Total</th>
+                  <th class="text-end">Pending</th>
+                </tr>
+              </thead>
+              <tbody id="pendingBillsTableBody">
+                <tr><td colspan="4" class="text-center py-4" style="color: var(--text-muted);">Loading pending bills...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Expense Modal -->
+  <div class="modal fade" id="addExpenseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--surface-color); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 20px;">
+        <div class="modal-header border-bottom" style="border-color: var(--border-color) !important;">
+          <h5 class="modal-title fw-bold"><i class="fas fa-minus-circle text-danger me-2"></i>Add Company Expense</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-info py-2 px-3 small mb-3" style="border-radius: 12px;">
+            <i class="fas fa-info-circle me-1"></i>
+            Current Digital Wallet Balance: <strong id="modalWalletBalance">₹0.00</strong>. This expense will be saved to Supabase and deducted from the wallet.
+          </div>
+          <form id="expenseForm">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Expense Date</label>
+              <input type="date" class="form-control" id="expenseDate" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Description</label>
+              <input type="text" class="form-control" id="expenseDescription" placeholder="e.g., Component purchase, Office rent, Courier" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Amount (₹)</label>
+                <input type="number" class="form-control" id="expenseAmount" placeholder="0.00" step="0.01" min="0.01" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Category</label>
+                <select class="form-select" id="expenseCategory" required>
+                  <option value="expense">General Expense</option>
+                  <option value="supplier_payment">Supplier / Inventory</option>
+                  <option value="shipping">Shipping & Delivery</option>
+                  <option value="utilities">Utilities & Internet</option>
+                  <option value="rent">Rent & Maintenance</option>
+                  <option value="salary">Salaries & Wages</option>
+                  <option value="marketing">Marketing</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Payment Mode</label>
+                <select class="form-select" id="expenseMode" required>
+                  <option value="upi">UPI</option>
+                  <option value="cash">Cash</option>
+                  <option value="bank_transfer">Bank Transfer</option>
+                  <option value="card">Card</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-semibold small">UTR / Reference (Optional)</label>
+                <input type="text" class="form-control" id="expenseUtr" placeholder="Ref / Bill No">
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-top" style="border-color: var(--border-color) !important;">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger rounded-pill px-4 fw-semibold" id="saveExpenseBtn">
+            <i class="fas fa-check me-1"></i> Deduct & Save Expense
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // ==========================================
+    // 1. THEME MANAGEMENT
+    // ==========================================
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+    let charts = {};
+
+    function initTheme() {
+      const saved = localStorage.getItem('elegets_theme') || 'dark';
+      htmlEl.setAttribute('data-theme', saved);
+      updateThemeIcon(saved);
+    }
+
+    function updateThemeIcon(theme) {
+      themeToggleBtn.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('elegets_theme', next);
+      updateThemeIcon(next);
+      renderAllCharts();
+    });
+
+    initTheme();
+
+    // ==========================================
+    // 2. FIREBASE & SUPABASE INIT
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyASjV5eTtSWFih3pP8aJKzztj7PsxEW3Sg",
+      authDomain: "elegets-bill-desk.firebaseapp.com",
+      projectId: "elegets-bill-desk",
+      storageBucket: "elegets-bill-desk.firebasestorage.app",
+      messagingSenderId: "716287582493",
+      appId: "1:716287582493:web:28e4e23ef312aefb77c1f4"
+    };
+
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const supabaseUrl = 'https://supabase-proxy.pavankumarmadeti143.workers.dev/';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ib3JnbHZsZ2FmbmdsenFjem90Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTI5MjE2MzEsImV4cCI6MjA2ODQ5NzYzMX0.dDt-_pcuEcyuvBlNvpMCspPXW04AU-KeFjIpQcWXXXk';
+    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+    // ==========================================
+    // 3. STATE
+    // ==========================================
+    let allBills = [];
+    let allExpenses = [];
+    let currentGranularity = 'month';
+    let walletBalanceValue = 0;
+
+    // ==========================================
+    // 4. AUTH & BOOTSTRAP
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
+
+      auth.onAuthStateChanged(user => {
+        if (!user) return window.location.href = 'index.html';
+        const displayName = user.displayName || user.email?.split('@')[0] || 'Admin';
+        document.getElementById('usernameDisplay').textContent = displayName;
+        if (user.photoURL) {
+          const icon = document.getElementById('userIcon');
+          icon.innerHTML = '';
+          icon.style.backgroundImage = `url(${user.photoURL})`;
+          icon.style.backgroundSize = 'cover';
+        }
+        loadBusinessData();
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        auth.signOut().then(() => window.location.href = 'index.html');
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', loadBusinessData);
+      document.getElementById('saveExpenseBtn').addEventListener('click', handleSaveExpense);
+      document.getElementById('expenseSearch').addEventListener('input', renderExpensesTable);
+      document.getElementById('yearFilter').addEventListener('change', renderSalesTrendChart);
+
+      document.querySelectorAll('.granularity-pills .btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.granularity-pills .btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentGranularity = btn.getAttribute('data-granularity');
+          document.getElementById('yearFilter').style.display = currentGranularity === 'year' ? 'none' : 'block';
+          renderSalesTrendChart();
+        });
+      });
+    });
+
+    // ==========================================
+    // 5. DATA LOADING
+    // ==========================================
+    async function loadBusinessData() {
+      try {
+        const [billsRes, txRes] = await Promise.all([
+          supabaseClient
+            .from('bills')
+            .select('bill_number, bill_date, customer, grand_total, amount_paid, balance, payment_method, status')
+            .order('bill_date', { ascending: false }),
+          supabaseClient
+            .from('transactions')
+            .select('*')
+            .eq('type', 'debit')
+            .order('transaction_date', { ascending: false })
+        ]);
+
+        if (billsRes.error) throw billsRes.error;
+        if (txRes.error) throw txRes.error;
+
+        allBills = billsRes.data || [];
+        allExpenses = (txRes.data || []).filter(t => t.status !== 'failed');
+
+        populateYearFilter();
+        updateKPIsAndWallet();
+        renderAllCharts();
+        renderExpensesTable();
+        renderPendingBillsTable();
+      } catch (err) {
+        console.error('Error loading business data:', err);
+        showAlert('danger', 'Failed to load data from Supabase: ' + err.message);
+      }
+    }
+
+    function populateYearFilter() {
+      const yearSelect = document.getElementById('yearFilter');
+      const currentSelected = yearSelect.value;
+      const years = new Set([new Date().getFullYear()]);
+      allBills.forEach(b => {
+        if (b.bill_date) years.add(new Date(b.bill_date).getFullYear());
+      });
+      allExpenses.forEach(e => {
+        if (e.transaction_date) years.add(new Date(e.transaction_date).getFullYear());
+      });
+
+      const sorted = Array.from(years).filter(y => !isNaN(y)).sort((a, b) => b - a);
+      yearSelect.innerHTML = sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+      if (currentSelected && sorted.includes(Number(currentSelected))) {
+        yearSelect.value = currentSelected;
+      }
+    }
+
+    // ==========================================
+    // 6. KPIS & DIGITAL WALLET
+    // ==========================================
+    function formatCurrency(val, decimals = 0) {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(val || 0);
+    }
+
+    function updateKPIsAndWallet() {
+      const totalBilled = allBills.reduce((s, b) => s + (Number(b.grand_total) || 0), 0);
+      const totalReceived = allBills.reduce((s, b) => s + (Number(b.amount_paid) || 0), 0);
+      const pendingBills = allBills.filter(b => (Number(b.balance) || 0) > 0);
+      const totalPending = pendingBills.reduce((s, b) => s + Math.max(0, Number(b.balance) || 0), 0);
+      const totalExpenses = allExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+      walletBalanceValue = totalReceived - totalExpenses;
+
+      // Wallet Card
+      document.getElementById('walletBalance').textContent = formatCurrency(walletBalanceValue, 2);
+      document.getElementById('modalWalletBalance').textContent = formatCurrency(walletBalanceValue, 2);
+      document.getElementById('walletInflow').textContent = '+' + formatCurrency(totalReceived, 2);
+      document.getElementById('walletOutflow').textContent = '-' + formatCurrency(totalExpenses, 2);
+
+      // KPI Cards
+      document.getElementById('totalIncome').textContent = formatCurrency(totalReceived);
+      document.getElementById('totalBilledSub').textContent = `Total Billed: ${formatCurrency(totalBilled)}`;
+
+      document.getElementById('pendingPayments').textContent = formatCurrency(totalPending);
+      document.getElementById('pendingBillsCount').textContent = `${pendingBills.length} bill(s) with balance due`;
+
+      document.getElementById('totalExpenses').textContent = formatCurrency(totalExpenses);
+      document.getElementById('expensesCountSub').textContent = `${allExpenses.length} expense entries`;
+
+      document.getElementById('totalBillsCount').textContent = allBills.length;
+      const avgBill = allBills.length ? totalBilled / allBills.length : 0;
+      document.getElementById('avgBillSub').textContent = `Avg Bill: ${formatCurrency(avgBill)}`;
+
+      // Collection rate & top mode
+      const rate = totalBilled > 0 ? Math.min(100, (totalReceived / totalBilled) * 100) : 0;
+      document.getElementById('collectionRate').textContent = `${rate.toFixed(1)}%`;
+
+      const modeTotals = {};
+      allBills.forEach(b => {
+        const m = (b.payment_method || 'Other').trim();
+        modeTotals[m] = (modeTotals[m] || 0) + (Number(b.amount_paid) || 0);
+      });
+      const topMode = Object.entries(modeTotals).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('topPaymentMode').textContent = topMode ? topMode[0] : '—';
+    }
+
+    // ==========================================
+    // 7. CHARTS
+    // ==========================================
+    function getChartColors() {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      return {
+        text: isDark ? '#a3bed4' : '#707eae',
+        grid: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+        tooltipBg: isDark ? 'rgba(17, 28, 68, 0.95)' : 'rgba(43, 54, 116, 0.95)',
+        primary: isDark ? '#7551ff' : '#4361ee',
+        success: '#05cd99',
+        warning: '#ffb547',
+        danger: '#ee5d50',
+        info: '#00b5e2'
+      };
+    }
+
+    function destroyChart(key) {
+      if (charts[key]) {
+        charts[key].destroy();
+        charts[key] = null;
+      }
+    }
+
+    function renderAllCharts() {
+      renderSalesTrendChart();
+      renderCollectionChart();
+      renderPaymentMethodChart();
+      renderExpenseCategoryChart();
+    }
+
+    function renderSalesTrendChart() {
+      destroyChart('salesTrend');
+      const c = getChartColors();
+      const selectedYear = Number(document.getElementById('yearFilter').value) || new Date().getFullYear();
+
+      let labels = [];
+      let billedData = [];
+      let receivedData = [];
+      let expenseData = [];
+
+      if (currentGranularity === 'day') {
+        document.getElementById('salesChartSubtitle').textContent = 'Day-wise sales & expenses (Last 30 Days)';
+        const today = new Date();
+        for (let i = 29; i >= 0; i--) {
+          const d = new Date(today);
+          d.setDate(today.getDate() - i);
+          const iso = d.toISOString().split('T')[0];
+          labels.push(d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }));
+
+          const dayBills = allBills.filter(b => b.bill_date && b.bill_date.startsWith(iso));
+          const dayExp = allExpenses.filter(e => e.transaction_date && e.transaction_date.startsWith(iso));
+
+          billedData.push(dayBills.reduce((s, b) => s + (Number(b.grand_total) || 0), 0));
+          receivedData.push(dayBills.reduce((s, b) => s + (Number(b.amount_paid) || 0), 0));
+          expenseData.push(dayExp.reduce((s, e) => s + (Number(e.amount) || 0), 0));
+        }
+      } else if (currentGranularity === 'month') {
+        document.getElementById('salesChartSubtitle').textContent = `Month-wise sales & expenses for ${selectedYear}`;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        labels = months;
+        for (let m = 0; m < 12; m++) {
+          const prefix = `${selectedYear}-${String(m + 1).padStart(2, '0')}`;
+          const mBills = allBills.filter(b => b.bill_date && b.bill_date.startsWith(prefix));
+          const mExp = allExpenses.filter(e => e.transaction_date && e.transaction_date.startsWith(prefix));
+
+          billedData.push(mBills.reduce((s, b) => s + (Number(b.grand_total) || 0), 0));
+          receivedData.push(mBills.reduce((s, b) => s + (Number(b.amount_paid) || 0), 0));
+          expenseData.push(mExp.reduce((s, e) => s + (Number(e.amount) || 0), 0));
+        }
+      } else {
+        document.getElementById('salesChartSubtitle').textContent = 'Year-wise total sales, received income & expenses';
+        const yearSet = new Set();
+        allBills.forEach(b => b.bill_date && yearSet.add(b.bill_date.slice(0, 4)));
+        allExpenses.forEach(e => e.transaction_date && yearSet.add(e.transaction_date.slice(0, 4)));
+        const sortedYears = Array.from(yearSet).sort();
+        labels = sortedYears.length ? sortedYears : [String(new Date().getFullYear())];
+
+        labels.forEach(yr => {
+          const yBills = allBills.filter(b => b.bill_date && b.bill_date.startsWith(yr));
+          const yExp = allExpenses.filter(e => e.transaction_date && e.transaction_date.startsWith(yr));
+
+          billedData.push(yBills.reduce((s, b) => s + (Number(b.grand_total) || 0), 0));
+          receivedData.push(yBills.reduce((s, b) => s + (Number(b.amount_paid) || 0), 0));
+          expenseData.push(yExp.reduce((s, e) => s + (Number(e.amount) || 0), 0));
+        });
+      }
+
+      const ctx = document.getElementById('salesTrendChart').getContext('2d');
+      charts.salesTrend = new Chart(ctx, {
+        type: currentGranularity === 'day' ? 'line' : 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Billed Sales (₹)',
+              data: billedData,
+              backgroundColor: currentGranularity === 'day' ? c.primary + '25' : c.primary,
+              borderColor: c.primary,
+              borderWidth: 2,
+              borderRadius: 6,
+              tension: 0.35,
+              fill: currentGranularity === 'day'
+            },
+            {
+              label: 'Received Income (₹)',
+              data: receivedData,
+              backgroundColor: currentGranularity === 'day' ? c.success + '25' : c.success,
+              borderColor: c.success,
+              borderWidth: 2,
+              borderRadius: 6,
+              tension: 0.35,
+              fill: false
+            },
+            {
+              label: 'Expenses (₹)',
+              data: expenseData,
+              backgroundColor: currentGranularity === 'day' ? c.danger + '25' : c.danger,
+              borderColor: c.danger,
+              borderWidth: 2,
+              borderRadius: 6,
+              tension: 0.35,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: c.text, usePointStyle: true, font: { family: 'Inter', weight: '600' } } },
+            tooltip: { backgroundColor: c.tooltipBg, padding: 10, cornerRadius: 10 }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: c.text, font: { family: 'Inter', size: 11 } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: c.grid },
+              ticks: {
+                color: c.text,
+                font: { family: 'Inter', size: 11 },
+                callback: v => '₹' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v)
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCollectionChart() {
+      destroyChart('collection');
+      const c = getChartColors();
+      const totalReceived = allBills.reduce((s, b) => s + (Number(b.amount_paid) || 0), 0);
+      const totalPending = allBills.reduce((s, b) => s + Math.max(0, Number(b.balance) || 0), 0);
+
+      const ctx = document.getElementById('collectionChart').getContext('2d');
+      charts.collection = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Received', 'Pending Balance'],
+          datasets: [{
+            data: [totalReceived, totalPending],
+            backgroundColor: [c.success, c.warning],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '70%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: c.text, padding: 16, usePointStyle: true } },
+            tooltip: { backgroundColor: c.tooltipBg, padding: 10, cornerRadius: 10 }
+          }
+        }
+      });
+    }
+
+    function renderPaymentMethodChart() {
+      destroyChart('paymentMethod');
+      const c = getChartColors();
+      const map = {};
+      allBills.forEach(b => {
+        const key = (b.payment_method || 'Other').trim();
+        map[key] = (map[key] || 0) + (Number(b.amount_paid) || 0);
+      });
+
+      const ctx = document.getElementById('paymentMethodChart').getContext('2d');
+      charts.paymentMethod = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(map),
+          datasets: [{
+            label: 'Amount Received (₹)',
+            data: Object.values(map),
+            backgroundColor: [c.primary, c.success, c.info, c.warning, c.danger],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { backgroundColor: c.tooltipBg } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: c.text } },
+            y: { beginAtZero: true, grid: { color: c.grid }, ticks: { color: c.text } }
+          }
+        }
+      });
+    }
+
+    function renderExpenseCategoryChart() {
+      destroyChart('expenseCat');
+      const c = getChartColors();
+      const map = {};
+      allExpenses.forEach(e => {
+        const key = (e.category || 'other').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        map[key] = (map[key] || 0) + (Number(e.amount) || 0);
+      });
+
+      const labels = Object.keys(map);
+      const values = Object.values(map);
+
+      const ctx = document.getElementById('expenseCategoryChart').getContext('2d');
+      charts.expenseCat = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['No Expenses Yet'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length ? [c.danger, c.warning, c.primary, c.info, c.success, '#a855f7'] : [c.grid],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'right', labels: { color: c.text, usePointStyle: true } },
+            tooltip: { backgroundColor: c.tooltipBg }
+          }
+        }
+      });
+    }
+
+    // ==========================================
+    // 8. EXPENSES & PENDING TABLES
+    // ==========================================
+    function renderExpensesTable() {
+      const tbody = document.getElementById('expensesTableBody');
+      const q = document.getElementById('expenseSearch').value.toLowerCase().trim();
+      const filtered = allExpenses.filter(e =>
+        !q ||
+        (e.description || '').toLowerCase().includes(q) ||
+        (e.category || '').toLowerCase().includes(q) ||
+        (e.utr_number || '').toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color: var(--text-muted);">No expenses recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(e => `
+        <tr>
+          <td class="small" style="color: var(--text-muted);">${e.transaction_date || '—'}</td>
+          <td>
+            <div class="fw-semibold">${escapeHtml(e.description || 'Expense')}</div>
+            ${e.utr_number ? `<div class="small" style="color: var(--text-muted);">Ref: ${escapeHtml(e.utr_number)}</div>` : ''}
+          </td>
+          <td><span class="badge badge-soft-primary">${escapeHtml((e.category || 'expense').replace(/_/g, ' '))}</span></td>
+          <td class="text-uppercase small">${escapeHtml(e.mode_of_payment || '—')}</td>
+          <td class="text-end fw-bold text-danger">-${formatCurrency(e.amount, 2)}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="deleteExpense('${e.id}')" title="Delete & Refund to Wallet">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPendingBillsTable() {
+      const tbody = document.getElementById('pendingBillsTableBody');
+      const pending = allBills.filter(b => (Number(b.balance) || 0) > 0);
+
+      if (pending.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-success fw-semibold"><i class="fas fa-check-circle me-1"></i> All bills are fully paid!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = pending.map(b => {
+        const cust = typeof b.customer === 'object' && b.customer ? (b.customer.name || 'Customer') : (b.customer || 'Customer');
+        const phone = typeof b.customer === 'object' && b.customer ? (b.customer.phone || '') : '';
+        return `
+          <tr>
+            <td>
+              <a href="view_bill.html?bill=${encodeURIComponent(b.bill_number)}" class="fw-bold text-decoration-none" style="color: var(--primary);">#${escapeHtml(b.bill_number)}</a>
+              <div class="small" style="color: var(--text-muted);">${b.bill_date || ''}</div>
+            </td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(cust)}</div>
+              ${phone ? `<div class="small" style="color: var(--text-muted);">${escapeHtml(phone)}</div>` : ''}
+            </td>
+            <td class="text-end">${formatCurrency(b.grand_total)}</td>
+            <td class="text-end fw-bold text-warning">${formatCurrency(b.balance)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 9. SAVE & DELETE EXPENSE (SUPABASE)
+    // ==========================================
+    async function handleSaveExpense() {
+      const date = document.getElementById('expenseDate').value;
+      const description = document.getElementById('expenseDescription').value.trim();
+      const amount = parseFloat(document.getElementById('expenseAmount').value);
+      const category = document.getElementById('expenseCategory').value;
+      const mode = document.getElementById('expenseMode').value;
+      const utr = document.getElementById('expenseUtr').value.trim();
+
+      if (!date || !description || isNaN(amount) || amount <= 0) {
+        showAlert('warning', 'Please enter a valid date, description, and amount greater than 0.');
+        return;
+      }
+
+      const btn = document.getElementById('saveExpenseBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving...';
+
+      try {
+        const payload = {
+          type: 'debit',
+          transaction_date: date,
+          description,
+          amount,
+          category,
+          mode_of_payment: mode,
+          status: 'completed',
+          utr_number: utr || null
+        };
+
+        const { error } = await supabaseClient.from('transactions').insert([payload]);
+        if (error) throw error;
+
+        bootstrap.Modal.getInstance(document.getElementById('addExpenseModal')).hide();
+        document.getElementById('expenseForm').reset();
+        document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
+
+        showAlert('success', `Expense of ${formatCurrency(amount, 2)} saved and deducted from Company Digital Wallet.`);
+        await loadBusinessData();
+      } catch (err) {
+        console.error('Error saving expense:', err);
+        showAlert('danger', 'Failed to save expense: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i> Deduct & Save Expense';
+      }
+    }
+
+    async function deleteExpense(id) {
+      if (!confirm('Delete this expense and restore the amount back to the Company Digital Wallet?')) return;
+      try {
+        const { error } = await supabaseClient.from('transactions').delete().eq('id', id);
+        if (error) throw error;
+        showAlert('success', 'Expense deleted and wallet balance updated.');
+        await loadBusinessData();
+      } catch (err) {
+        showAlert('danger', 'Failed to delete expense: ' + err.message);
+      }
+    }
+
+    function showAlert(type, message) {
+      const container = document.getElementById('alertContainer');
+      container.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show rounded-4 shadow-sm" role="alert">
+          ${escapeHtml(message)}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+  </script>
+</body>
+</html>
