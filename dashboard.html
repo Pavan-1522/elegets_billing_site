@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Elegets Electronics</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,16 +23,16 @@
       --text-main: #2b3674;
       --text-muted: #a3aed1;
       --border-color: #e9eaec;
-      
+
       --success: #05cd99;
       --warning: #ffce20;
       --danger: #ee5d50;
       --info: #00b5e2;
-      
+
       --card-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
       --glass-bg: rgba(255, 255, 255, 0.7);
     }
-    
+
     [data-theme="dark"] {
       --primary: #7551ff;
       --primary-hover: #603ce6;
@@ -40,8 +41,8 @@
       --surface-color: #111c44;
       --text-main: #ffffff;
       --text-muted: #a3bed4;
-      --border-color: rgba(255,255,255,0.1);
-      
+      --border-color: rgba(255, 255, 255, 0.1);
+
       --card-shadow: 0px 18px 40px rgba(0, 0, 0, 0.5);
       --glass-bg: rgba(17, 28, 68, 0.8);
     }
@@ -61,20 +62,25 @@
       border-bottom: 1px solid var(--border-color);
       padding: 1rem 0;
     }
+
     .navbar-brand {
       font-weight: 700;
       color: var(--text-main) !important;
       font-size: 1.5rem;
     }
+
     .nav-link {
       color: var(--text-muted) !important;
       font-weight: 600;
       padding: 0.5rem 1rem !important;
       transition: color 0.2s;
     }
-    .nav-link:hover, .nav-link.active {
+
+    .nav-link:hover,
+    .nav-link.active {
       color: var(--primary) !important;
     }
+
     .theme-toggle {
       background: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -87,8 +93,9 @@
       justify-content: center;
       cursor: pointer;
       transition: all 0.2s;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
+
     .theme-toggle:hover {
       transform: scale(1.05);
     }
@@ -105,14 +112,18 @@
       overflow: hidden;
       box-shadow: 0 10px 30px rgba(67, 97, 238, 0.4);
     }
+
     .glass-header::before {
       content: '';
       position: absolute;
-      top: -50%; right: -10%;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
       border-radius: 50%;
     }
+
     .glass-header h1 {
       font-weight: 700;
       letter-spacing: -0.5px;
@@ -131,9 +142,11 @@
       border: 1px solid var(--border-color);
       height: 100%;
     }
+
     .stat-card:hover {
       transform: translateY(-8px);
     }
+
     .stat-icon-wrapper {
       width: 64px;
       height: 64px;
@@ -144,15 +157,32 @@
       font-size: 1.75rem;
       flex-shrink: 0;
     }
-    .stat-blue { background: rgba(67, 97, 238, 0.1); color: var(--primary); }
-    .stat-green { background: rgba(5, 205, 153, 0.1); color: var(--success); }
-    .stat-orange { background: rgba(255, 206, 32, 0.1); color: var(--warning); }
-    .stat-red { background: rgba(238, 93, 80, 0.1); color: var(--danger); }
-    
+
+    .stat-blue {
+      background: rgba(67, 97, 238, 0.1);
+      color: var(--primary);
+    }
+
+    .stat-green {
+      background: rgba(5, 205, 153, 0.1);
+      color: var(--success);
+    }
+
+    .stat-orange {
+      background: rgba(255, 206, 32, 0.1);
+      color: var(--warning);
+    }
+
+    .stat-red {
+      background: rgba(238, 93, 80, 0.1);
+      color: var(--danger);
+    }
+
     .stat-details {
       width: 100%;
       overflow: hidden;
     }
+
     .stat-details h3 {
       font-size: 1.75rem;
       font-weight: 700;
@@ -162,6 +192,7 @@
       text-overflow: ellipsis;
       overflow: hidden;
     }
+
     .stat-details p {
       margin: 0;
       color: var(--text-muted);
@@ -179,17 +210,20 @@
       border: 1px solid var(--border-color);
       transition: all 0.2s;
     }
+
     .action-card:hover {
       border-color: var(--primary);
-      box-shadow: 0 8px 25px rgba(67,97,238,0.15);
+      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.15);
       transform: translateY(-3px);
-      background: linear-gradient(180deg, var(--surface-color) 0%, rgba(67,97,238,0.05) 100%);
+      background: linear-gradient(180deg, var(--surface-color) 0%, rgba(67, 97, 238, 0.05) 100%);
     }
+
     .action-card i {
       font-size: 1.5rem;
       color: var(--primary);
       margin-bottom: 0.75rem;
     }
+
     .action-card h6 {
       color: var(--text-main);
       margin: 0;
@@ -206,18 +240,21 @@
       margin-bottom: 2rem;
       border: 1px solid var(--border-color);
     }
+
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1.5rem;
     }
+
     .panel-title {
       font-weight: 700;
       font-size: 1.25rem;
       color: var(--text-main);
       margin: 0;
     }
+
     .chart-container {
       position: relative;
       height: 320px;
@@ -229,6 +266,7 @@
       color: var(--text-main);
       margin-bottom: 0;
     }
+
     .table thead th {
       color: var(--text-muted);
       border-bottom: 1px solid var(--border-color);
@@ -238,34 +276,48 @@
       letter-spacing: 0.5px;
       padding-bottom: 1rem;
     }
+
     .table td {
       border-bottom: 1px solid var(--border-color);
       vertical-align: middle;
       padding: 1rem 0.5rem;
       font-weight: 500;
     }
+
     .table tbody tr:last-child td {
       border-bottom: none;
     }
+
     .table tbody tr:hover td {
       background-color: rgba(67, 97, 238, 0.02);
     }
+
     .table-link {
       color: var(--primary);
       font-weight: 700;
       text-decoration: none;
       transition: color 0.2s;
     }
+
     .table-link:hover {
       color: var(--primary-hover);
     }
+
     .badge {
       padding: 0.5em 1em;
       border-radius: 8px;
       font-weight: 600;
     }
-    .bg-success-soft { background: rgba(5,205,153,0.15); color: var(--success); }
-    .bg-warning-soft { background: rgba(255,206,32,0.15); color: var(--warning); }
+
+    .bg-success-soft {
+      background: rgba(5, 205, 153, 0.15);
+      color: var(--success);
+    }
+
+    .bg-warning-soft {
+      background: rgba(255, 206, 32, 0.15);
+      color: var(--warning);
+    }
 
     /* User Dropdown */
     .user-pill {
@@ -279,12 +331,16 @@
       color: var(--text-main);
       font-weight: 600;
     }
+
     .user-avatar {
-      width: 32px; height: 32px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: var(--primary);
       color: white;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Loading state */
@@ -295,14 +351,21 @@
       border-radius: 8px;
       color: transparent !important;
     }
+
     @keyframes loading {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
     }
   </style>
 </head>
+
 <body>
-  
+
   <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container-fluid px-4">
       <a class="navbar-brand d-flex align-items-center gap-2" href="#">
@@ -311,7 +374,7 @@
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <i class="fas fa-bars text-main"></i>
       </button>
-      
+
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav mx-auto gap-2">
           <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
@@ -319,24 +382,29 @@
           <li class="nav-item"><a class="nav-link" href="bill_edit.html">Edit Bill</a></li>
           <li class="nav-item"><a class="nav-link" href="add_products.html">Products</a></li>
           <li class="nav-item"><a class="nav-link" href="remainder.html">Reminders</a></li>
+          <li class="nav-item"><a class="nav-link" href="business_analysis.html">Business Analysis</a></li>
         </ul>
-        
+
         <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
           <button id="themeToggle" class="theme-toggle">
             <i class="fas fa-moon"></i>
           </button>
 
           <div class="dropdown">
-            <button class="user-pill dropdown-toggle" type="button" data-bs-toggle="dropdown" style="border: none; background: transparent;">
+            <button class="user-pill dropdown-toggle" type="button" data-bs-toggle="dropdown"
+              style="border: none; background: transparent;">
               <div class="user-pill">
-                 <div class="user-avatar" id="userIcon"><i class="fas fa-user"></i></div>
-                 <span id="usernameDisplay">Loading...</span>
+                <div class="user-avatar" id="userIcon"><i class="fas fa-user"></i></div>
+                <span id="usernameDisplay">Loading...</span>
               </div>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="background-color: var(--surface-color);">
               <li><a class="dropdown-item text-main" href="#"><i class="fas fa-user-circle me-2"></i> Profile</a></li>
-              <li><hr class="dropdown-divider border-color"></li>
-              <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+              <li>
+                <hr class="dropdown-divider border-color">
+              </li>
+              <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>
+                  Logout</a></li>
             </ul>
           </div>
         </div>
@@ -352,13 +420,14 @@
           <h1 class="mb-0">Billing Desk Dashboard</h1>
         </div>
         <div class="col-md-4 text-md-end mt-3 mt-md-0">
-           <button class="btn btn-light rounded-pill px-4 fw-bold text-primary" onclick="window.location.href='billing.html'">
-             <i class="fas fa-plus me-2"></i> New Bill
-           </button>
+          <button class="btn btn-light rounded-pill px-4 fw-bold text-primary"
+            onclick="window.location.href='billing.html'">
+            <i class="fas fa-plus me-2"></i> New Bill
+          </button>
         </div>
       </div>
     </div>
-    
+
     <!-- Stat Cards -->
     <div class="row g-4 mb-4">
       <div class="col-xl-3 col-md-6">
@@ -381,7 +450,8 @@
       </div>
       <div class="col-xl-3 col-md-6">
         <div class="stat-card">
-          <div class="stat-icon-wrapper stat-info" style="background: rgba(0, 181, 226, 0.1); color: var(--info);"><i class="fas fa-wallet"></i></div>
+          <div class="stat-icon-wrapper stat-info" style="background: rgba(0, 181, 226, 0.1); color: var(--info);"><i
+              class="fas fa-wallet"></i></div>
           <div class="stat-details">
             <p>Total Revenue</p>
             <h3 class="skeleton" id="totalPayments">--</h3>
@@ -398,15 +468,17 @@
         </div>
       </div>
     </div>
-    
+
     <!-- Insights & Quick Actions -->
     <div class="row g-4 mb-4">
       <!-- Revenue Chart -->
       <div class="col-xl-8">
         <div class="panel h-100">
           <div class="panel-header">
-            <h5 class="panel-title"><i class="fas fa-chart-line text-primary me-2"></i> Revenue Overview (Last 7 Days)</h5>
-            <select class="form-select form-select-sm w-auto bg-transparent text-muted" style="border-color: var(--border-color);">
+            <h5 class="panel-title"><i class="fas fa-chart-line text-primary me-2"></i> Revenue Overview (Last 7 Days)
+            </h5>
+            <select class="form-select form-select-sm w-auto bg-transparent text-muted"
+              style="border-color: var(--border-color);">
               <option>Last 7 Days</option>
             </select>
           </div>
@@ -451,7 +523,7 @@
         </div>
       </div>
     </div>
-    
+
     <!-- Recent Transactions -->
     <div class="row">
       <div class="col-12">
@@ -514,18 +586,18 @@
       htmlEl.setAttribute('data-theme', theme);
       localStorage.setItem('theme', theme);
       themeBtn.innerHTML = theme === 'dark' ? '<i class="fas fa-sun text-warning"></i>' : '<i class="fas fa-moon"></i>';
-      
+
       // Update Chart Colors if rendered
-      if(chartInstance) {
-          const textColor = theme === 'dark' ? '#a3bed4' : '#a3aed1';
-          const gridColor = theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
-          
-          chartInstance.options.scales.x.ticks.color = textColor;
-          chartInstance.options.scales.y.ticks.color = textColor;
-          chartInstance.options.scales.x.grid.color = gridColor;
-          chartInstance.options.scales.y.grid.color = gridColor;
-          chartInstance.options.plugins.legend.labels.color = textColor;
-          chartInstance.update();
+      if (chartInstance) {
+        const textColor = theme === 'dark' ? '#a3bed4' : '#a3aed1';
+        const gridColor = theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
+
+        chartInstance.options.scales.x.ticks.color = textColor;
+        chartInstance.options.scales.y.ticks.color = textColor;
+        chartInstance.options.scales.x.grid.color = gridColor;
+        chartInstance.options.scales.y.grid.color = gridColor;
+        chartInstance.options.plugins.legend.labels.color = textColor;
+        chartInstance.update();
       }
     }
     initTheme();
@@ -569,7 +641,7 @@
     function updateUserUI(user) {
       const displayName = user.displayName || user.email?.split('@')[0] || 'Admin';
       document.getElementById('usernameDisplay').textContent = displayName;
-      
+
       if (user.photoURL) {
         const userIcon = document.getElementById('userIcon');
         userIcon.innerHTML = '';
@@ -648,7 +720,7 @@
         const row = document.createElement('tr');
         let custName = 'Unknown';
         if (bill.customer) {
-            custName = typeof bill.customer === 'object' ? (bill.customer.name || 'N/A') : bill.customer;
+          custName = typeof bill.customer === 'object' ? (bill.customer.name || 'N/A') : bill.customer;
         }
 
         const isPaid = bill.status?.toLowerCase() === 'paid';
@@ -674,18 +746,18 @@
       const days = 7;
       let dateLabels = [];
       let revenueData = [];
-      
+
       const today = new Date();
-      for(let i=days-1; i>=0; i--) {
+      for (let i = days - 1; i >= 0; i--) {
         const d = new Date(today);
         d.setDate(today.getDate() - i);
         const isoDate = d.toISOString().split('T')[0];
-        
+
         const dayTotal = billsData
-           .filter(b => b.bill_date && b.bill_date.startsWith(isoDate))
-           .reduce((sum, b) => sum + (b.grand_total || 0), 0);
-           
-        dateLabels.push(d.toLocaleDateString('en-US', {weekday: 'short'}));
+          .filter(b => b.bill_date && b.bill_date.startsWith(isoDate))
+          .reduce((sum, b) => sum + (b.grand_total || 0), 0);
+
+        dateLabels.push(d.toLocaleDateString('en-US', { weekday: 'short' }));
         revenueData.push(dayTotal);
       }
 
@@ -696,7 +768,7 @@
 
       // Extract primary color from CSS variable for the chart
       const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#4361ee';
-      
+
       chartInstance = new Chart(ctx, {
         type: 'line',
         data: {
@@ -706,10 +778,10 @@
             data: revenueData,
             borderColor: primaryColor,
             backgroundColor: (context) => {
-               const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-               gradient.addColorStop(0, primaryColor + '80'); // 50% opacity
-               gradient.addColorStop(1, primaryColor + '00'); // 0% opacity
-               return gradient;
+              const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+              gradient.addColorStop(0, primaryColor + '80'); // 50% opacity
+              gradient.addColorStop(1, primaryColor + '00'); // 0% opacity
+              return gradient;
             },
             borderWidth: 3,
             fill: true,
@@ -738,14 +810,14 @@
           scales: {
             x: {
               grid: { display: false, color: gridColor },
-              ticks: { color: textColor, font: {family: 'Inter', size: 12} }
+              ticks: { color: textColor, font: { family: 'Inter', size: 12 } }
             },
             y: {
               grid: { color: gridColor, borderDash: [5, 5] },
-              ticks: { 
+              ticks: {
                 color: textColor,
-                font: {family: 'Inter', size: 12},
-                callback: function(value) { return '₹' + (value/1000 >= 1 ? value/1000 + 'k' : value); }
+                font: { family: 'Inter', size: 12 },
+                callback: function (value) { return '₹' + (value / 1000 >= 1 ? value / 1000 + 'k' : value); }
               },
               beginAtZero: true
             }
@@ -755,4 +827,5 @@
     }
   </script>
 </body>
+
 </html>
